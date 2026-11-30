@@ -225,6 +225,25 @@ footer a{color:var(--headlight);text-decoration:underline}
   .reveal{opacity:1;transform:none}
   .c-slide{transition:none}
 }
+
+/* INSTRUCTOR PROMO BAR */
+.promo-bar{position:relative;z-index:11;background:linear-gradient(90deg,#F5A623,#FFC457);color:var(--night)}
+.promo-inner{max-width:1100px;margin:0 auto;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.promo-text{display:flex;align-items:center;gap:12px;min-width:0}
+.promo-icon{font-size:1.6rem;line-height:1}
+.promo-title{font-size:1rem;font-weight:900;line-height:1.3;display:block}
+.promo-sub{font-size:.85rem;font-weight:600;line-height:1.4;display:block;opacity:.85}
+.promo-actions{display:flex;gap:10px;flex-wrap:wrap}
+.promo-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:12px;font-family:'Heebo',sans-serif;font-size:.88rem;font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .18s}
+.promo-btn:hover{transform:translateY(-2px)}
+.promo-btn-call{background:var(--night);color:var(--white)}
+.promo-btn-wa{background:#25D366;color:#06301A}
+@media(max-width:768px){
+  .promo-inner{padding:12px 16px;flex-direction:column;align-items:stretch;text-align:center}
+  .promo-text{justify-content:center}
+  .promo-actions{justify-content:center}
+  .promo-btn{flex:1;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -232,6 +251,22 @@ footer a{color:var(--headlight);text-decoration:underline}
 <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
 
 <div class="road-wrap" aria-hidden="true"><div class="road-stripe"></div></div>
+
+<aside class="promo-bar" aria-label="שיעורי נהיגה עם דיב מנסור">
+  <div class="promo-inner">
+    <div class="promo-text">
+      <span class="promo-icon" aria-hidden="true">🚗</span>
+      <div>
+        <strong class="promo-title" data-he="אחרי התיאוריה — לומדים נהיגה עם דיב מנסור" data-ar="بعد النظري — تعلّم السياقة مع ذيب منصور">אחרי התיאוריה — לומדים נהיגה עם דיב מנסור</strong>
+        <span class="promo-sub" data-he="מורה נהיגה מוסמך · רכב פרטי ידני ואוטומט · טירה וכפר סבא" data-ar="معلّم سياقة مُرخّص · سيارة خاصة عادي (جير) وأوتوماتيك · الطيرة وكفار سابا">מורה נהיגה מוסמך · רכב פרטי ידני ואוטומט · טירה וכפר סבא</span>
+      </div>
+    </div>
+    <div class="promo-actions">
+      <a class="promo-btn promo-btn-call" href="tel:+972523132307" onclick="if(typeof gtag!=='undefined')gtag('event','instructor_promo_click',{method:'call'})"><span aria-hidden="true">📞</span><span dir="ltr">052-3132307</span></a>
+      <a class="promo-btn promo-btn-wa" id="promo-wa" href="https://wa.me/972523132307?text=%D7%94%D7%99%D7%99%20%D7%93%D7%99%D7%91%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A0%D7%94%D7%99%D7%92%D7%94" target="_blank" rel="noopener" onclick="if(typeof gtag!=='undefined')gtag('event','instructor_promo_click',{method:'whatsapp'})"><span aria-hidden="true">💬</span><span data-he="וואטסאפ" data-ar="واتساب">וואטסאפ</span><span class="visually-hidden"> (נפתח בכרטיסייה חדשה)</span></a>
+    </div>
+  </div>
+</aside>
 
 <header>
   <div class="logo" dir="ltr">
@@ -535,7 +570,7 @@ footer a{color:var(--headlight);text-decoration:underline}
 </main>
 
 <footer>
-  <p data-he="© 2025 DibDrive · דיב מנסור לימוד נהיגה · 052-3132307 · כל הזכויות שמורות" data-ar="© 2025 DibDrive · ديب منصور لتعليم القيادة · 3132307-052 · جميع الحقوق محفوظة">© 2025 DibDrive · דיב מנסור לימוד נהיגה · 052-3132307 · כל הזכויות שמורות</p>
+  <p data-he="© 2025 DibDrive · דיב מנסור לימוד נהיגה · 052-3132307 · כל הזכויות שמורות" data-ar="© 2025 DibDrive · ذيب منصور لتعليم القيادة · 3132307-052 · جميع الحقوق محفوظة">© 2025 DibDrive · דיב מנסור לימוד נהיגה · 052-3132307 · כל הזכויות שמורות</p>
   <div class="footer-links">
     <a href="accessibility-statement.html" data-he="הצהרת נגישות" data-ar="بيان إمكانية الوصول">הצהרת נגישות</a>
   </div>
@@ -582,6 +617,12 @@ function setLang(lang) {
 }
 document.querySelectorAll('.lang-btn').forEach(function(btn){
   btn.addEventListener('click', function(){ setLang(btn.dataset.lang); });
+});
+document.querySelectorAll('.lang-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var msg = btn.dataset.lang === 'ar' ? 'مرحبا ذيب، أريد تفاصيل عن دروس السياقة' : 'היי דיב, אשמח לפרטים על שיעורי נהיגה';
+    document.getElementById('promo-wa').href = 'https://wa.me/972523132307?text=' + encodeURIComponent(msg);
+  });
 });
 
 // Track download clicks
